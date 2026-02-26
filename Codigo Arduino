@@ -1,0 +1,60 @@
+//Potentiomèter 
+int pot = A0;
+ 
+ 
+void setup()
+   {
+    Serial.begin(9600);
+    pinMode (2,OUTPUT);
+    pinMode (3,OUTPUT);
+    pinMode (4,OUTPUT);
+    pinMode (5,OUTPUT);
+    digitalWrite(2, HIGH); 
+    digitalWrite(3, HIGH);    
+    digitalWrite(4, HIGH);    
+    digitalWrite(5, HIGH);  
+    delay(250);
+   }//fin setup
+ 
+ 
+ 
+void loop()
+   {
+    int deger = analogRead(pot);
+    Serial.println(deger);
+    if (deger <200)
+     {
+      digitalWrite(2,LOW);
+      digitalWrite(3,LOW);
+      digitalWrite(4,LOW);
+      digitalWrite(5,LOW);
+     }//fin de if (deger <200)
+    else if (deger <450)
+       {
+        digitalWrite(2,HIGH);
+        digitalWrite(3,LOW);
+        digitalWrite(4,LOW);
+        digitalWrite(5,LOW);
+       }//fin de else if (deger <450)
+    else if (deger <650)
+       {
+        digitalWrite(2,HIGH);    
+        digitalWrite(3,HIGH);    
+        digitalWrite(4,LOW);
+        digitalWrite(5,LOW);
+       }//fin de else if (deger <650)
+    else if (deger <850)
+       {
+        digitalWrite(2, HIGH); 
+        digitalWrite(3, HIGH);    
+        digitalWrite(4, HIGH);    
+        digitalWrite(5, LOW);
+       }//fin de else if (deger <850)
+    else
+       { 
+        digitalWrite(2, HIGH); 
+        digitalWrite(3, HIGH);    
+        digitalWrite(4, HIGH);    
+        digitalWrite(5, HIGH);
+       }//fin de else
+   }//fin de loop
